@@ -1,0 +1,537 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #181820 url("../images/bg-tile.png");
+  color: #464b4f;
+  font-family: "Oswald", Arial, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img.inject-me {
+  display: none;
+}
+
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.site-inner {
+  position: relative;
+  width: 58.75em;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+/* Анимация появления при прокрутке */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Шапка и меню */
+.site-header {
+  background: #1b1b24;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+
+.site-header .brand-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-menu a {
+  color: #dbdbdb;
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.nav-menu a:hover {
+  color: #7b77c9;
+}
+
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.burger-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.burger-btn.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-btn.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Типографика */
+.heading {
+  color: #464b4f;
+  letter-spacing: 0.5px;
+}
+
+.heading.h-01 {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.heading.h-02 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.heading.h-03 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.copy-01 {
+  font-size: 22px;
+  font-weight: 400;
+  color: #464b4f;
+  line-height: 1.6;
+}
+
+.copy-02 {
+  font-size: 18px;
+  font-weight: 400;
+  color: #888a8b;
+  line-height: 1.6;
+}
+
+.copy-03 {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Кнопки и секции */
+.button {
+  display: inline-block;
+  padding: 18px 40px;
+  transition: all 0.3s ease;
+}
+
+.button.main {
+  background: #7b77c9;
+  border: 1px solid #7b77c9;
+  color: #ffffff;
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.button.main:hover {
+  background: #6763b8;
+  transform: translateY(-2px);
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section .h-01 {
+  text-align: center;
+}
+
+/* Главный экран */
+#page-hero {
+  text-align: center;
+  background: #23232e;
+  padding: 90px 0 60px;
+}
+
+#page-hero .h-01 {
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+#page-hero .copy-02 {
+  color: #d5d7dc;
+  max-width: 640px;
+  margin: 0 auto 60px;
+}
+
+#page-hero #arrow-down {
+  margin-bottom: 30px;
+  height: 48px;
+  width: 48px;
+  animation: bounce 2.5s infinite ease-in-out alternate;
+}
+
+#page-hero #arrow-down * {
+  fill: #ffffff;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Обо мне */
+.about-me-info {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 50px;
+}
+
+.about-me-info img {
+  width: 280px;
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+  flex-shrink: 0;
+}
+
+#page-about .sub-heading {
+  margin: 90px 0 60px;
+}
+
+#page-about .columns {
+  display: flex;
+  gap: 28px;
+}
+
+#page-about aside {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 24px;
+  border-radius: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#page-about aside:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+#page-about .h-03 {
+  margin-bottom: 14px;
+}
+
+/* Мои работы */
+#page-work {
+  position: relative;
+  text-align: center;
+  background: #23232e;
+}
+
+#page-work .h-01 {
+  color: #ffffff;
+  margin-bottom: 50px;
+}
+
+#page-work .h-02 {
+  color: #ffffff;
+  margin: 22px 0 8px;
+}
+
+#page-work .copy-03 {
+  color: #9ba5c9;
+  margin: 0;
+}
+
+#page-work .work-slider-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+#page-work .work-stage {
+  max-width: 775px;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+#page-work .work-slide {
+  display: none;
+  text-align: center;
+  animation: fadeSlide 0.4s ease;
+}
+
+#page-work .work-slide.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#page-work .work-slide figure {
+  width: 100%;
+  height: 300px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #181820;
+}
+
+#page-work .work-slide figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+#page-work .work-slide:hover figure img {
+  transform: scale(1.03);
+}
+
+#page-work .work-arrow {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #7b77c9;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  align-self: flex-start;
+  margin-top: 127px;
+}
+
+#page-work .work-arrow:hover {
+  background: #ffffff;
+  color: #23232e;
+}
+
+/* Рассылка */
+#page-signup {
+  text-align: center;
+}
+
+#page-signup #icon-infinity {
+  height: 47px;
+  width: 87px;
+}
+
+#page-signup #icon-infinity * {
+  fill: #888a8b;
+}
+
+#page-signup .copy-02 {
+  max-width: 620px;
+  margin: 36px auto 0;
+}
+
+#page-signup .signup-form {
+  margin-top: 40px;
+}
+
+#page-signup input {
+  width: 340px;
+  max-width: 100%;
+  padding: 18px 20px;
+  margin-right: 10px;
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: 16px;
+  border: 1px solid #cdd1d3;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+#page-signup button {
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#page-signup .form-result {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #464b4f;
+}
+
+/* Подвал */
+#page-footer {
+  text-align: center;
+  padding: 70px 20px;
+  background: #23232e;
+}
+
+#page-footer .social-links {
+  margin-bottom: 40px;
+}
+
+#page-footer .social-links a {
+  display: inline-block;
+  margin: 0 14px;
+  font-size: 36px;
+  color: #dbdbdb;
+}
+
+#page-footer .social-links a:hover {
+  color: #7b77c9;
+  transform: translateY(-3px);
+}
+
+#page-footer .copy-02 {
+  margin-bottom: 12px;
+  color: #9ba5c9;
+}
+
+.fa-heart {
+  color: #ff4d4d;
+}
+
+/* Адаптив под планшеты и смартфоны */
+@media only screen and (max-width: 767px) {
+  .burger-btn {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: #1b1b24;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu a {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .heading.h-01 {
+    font-size: 38px;
+  }
+
+  .about-me-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .about-me-info img {
+    width: 220px;
+  }
+
+  #page-about .columns {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  #page-work .work-slider-box {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  #page-work .work-slide figure,
+  #page-work .work-slide figure img {
+    height: 190px;
+  }
+
+  #page-work .work-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+    margin-top: 77px;
+  }
+
+  #page-signup input {
+    width: 100%;
+    margin: 0 0 12px 0;
+  }
+
+  #page-signup button {
+    width: 100%;
+  }
+}
